@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>にた | Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #161616;
+      --bg3: #1e1e1e;
+      --border: #2a2a2a;
+      --text: #e8e8e8;
+      --muted: #888;
+      --accent: #7c6eea;
+      --accent2: #5b50c8;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-brand { font-weight: 700; font-size: 18px; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 32px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 48px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+      letter-spacing: 0.1em;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+    .hero-links { display: flex; gap: 16px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.8; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); }
+
+    /* SECTION */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 96px 48px;
+    }
+    .section-label {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 48px;
+      letter-spacing: -0.02em;
+    }
+
+    /* WORKS */
+    .work-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .work-card:hover { border-color: var(--accent); }
+    .work-card-body { padding: 32px; }
+    .work-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .work-title { font-size: 22px; font-weight: 700; }
+    .work-tag {
+      font-size: 11px;
+      background: rgba(124,110,234,0.15);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .work-desc { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+    .work-features {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .work-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .work-feature::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .work-stack { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stack-tag {
+      font-size: 12px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+    .work-footer {
+      padding: 20px 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 16px;
+    }
+    .work-link {
+      font-size: 13px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .work-link:hover { opacity: 0.7; }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .skill-name { font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+    .skill-desc { font-size: 13px; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px;
+      text-align: center;
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero, section { padding-left: 20px; padding-right: 20px; }
+      .hero h1 { font-size: 36px; }
+      .contact-box { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-brand">にた</div>
+    <div class="nav-links">
+      <a href="#works">制作物</a>
+      <a href="#skills">スキル</a>
+      <a href="#contact">連絡先</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">AI × 自動化</div>
+    <h1>AIを使った<br><span>自動化ツール</span>を<br>作ります。</h1>
+    <p>業務の手作業をなくすWebツール・自動化システムを開発しています。Discord連携・スプレッドシート連携など実績あり。</p>
+    <div class="hero-links">
+      <a href="#works" class="btn btn-primary">制作物を見る</a>
+      <a href="https://x.com/Nitafnw" target="_blank" class="btn btn-outline">X（Twitter）</a>
+    </div>
+  </div>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="section-label">Works</div>
+    <div class="section-title">制作物</div>
+    <div class="work-card">
+      <div class="work-card-body">
+        <div class="work-card-top">
+          <div class="work-title">GR Tools</div>
+          <div class="work-tag">チーム運営ツール</div>
+        </div>
+        <div class="work-desc">
+          eスポーツチームの運営業務を自動化したWebツール。トーナメント表の自動生成からDiscordへの自動投稿まで、手作業をワンクリックで完結させる。
+        </div>
+        <div class="work-features">
+          <div class="work-feature">トーナメント自動生成（1v1〜4v4 / シングル・ダブル・総当たり対応）</div>
+          <div class="work-feature">Discord Webhook連携で対戦表をワンクリック投稿</div>
+          <div class="work-feature">メンバー管理・Discord IDによる自動メンション生成</div>
+          <div class="work-feature">練習報告フォーム → Googleスプレッドシート自動連携</div>
+          <div class="work-feature">スクリム募集・練習会告知テンプレート</div>
+        </div>
+        <div class="work-stack">
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">Firebase</span>
+          <span class="stack-tag">Discord Webhook</span>
+          <span class="stack-tag">Google Forms</span>
+          <span class="stack-tag">Vercel</span>
+        </div>
+      </div>
+      <div class="work-footer">
+        <a href="https://gr-tournament.vercel.app/" target="_blank" class="work-link">サイトを見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">Skills</div>
+    <div class="section-title">できること</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-name">Webアプリ開発</div>
+        <div class="skill-desc">HTML / CSS / JavaScript でWebツールを開発</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Discord連携</div>
+        <div class="skill-desc">Webhook・Bot APIを使った自動投稿・通知</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">スプレッドシート連携</div>
+        <div class="skill-desc">Googleフォーム・スプレッドシートとの自動連携</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Firebase</div>
+        <div class="skill-desc">Firestoreを使ったリアルタイムデータ管理</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">業務自動化</div>
+        <div class="skill-desc">手作業をなくすフロー設計・ツール開発</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Vercel</div>
+        <div class="skill-desc">GitHub連携による自動デプロイ・公開</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <div class="section-title">連絡先</div>
+    <div class="contact-box">
+      <p>業務自動化・Webツール開発のご相談はXのDMからお気軽にどうぞ。</p>
+      <a href="https://x.com/Nitafnw" target="_blank" class="btn btn-primary">X（@Nitafnw）にDMする</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 にた
+  </footer>
+
+</body>
+</html>
